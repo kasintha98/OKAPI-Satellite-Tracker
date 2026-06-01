@@ -1,0 +1,250 @@
+.sat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Toolbar */
+.sat-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-dim);
+  flex-shrink: 0;
+}
+
+.sat-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sat-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-heading {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.sat-count {
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+
+.search-input {
+  width: 220px;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+/* Filter tabs */
+.filter-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--border-dim);
+  flex-shrink: 0;
+  background: var(--bg-base);
+}
+
+.filter-tab {
+  background: transparent;
+  color: var(--text-dim);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.filter-tab:hover {
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.filter-tab.active {
+  background: rgba(45, 140, 240, 0.12);
+  color: var(--accent-cyan);
+  border-color: rgba(45, 140, 240, 0.3);
+}
+
+/* Table */
+.sat-table-wrap {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.sat-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sat-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-panel);
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+  z-index: 1;
+}
+
+.sat-table tbody td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border-dim);
+  vertical-align: middle;
+  font-size: 13px;
+}
+
+.sat-row {
+  transition: background var(--transition);
+}
+
+.sat-row:hover {
+  background: var(--bg-hover);
+}
+
+.sat-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.orbit-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(45, 140, 240, 0.1);
+  color: var(--accent-blue);
+  border: 1px solid rgba(45, 140, 240, 0.2);
+  border-radius: 3px;
+  padding: 2px 7px;
+  letter-spacing: 0.06em;
+}
+
+.status-dot-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 5px currentColor;
+}
+
+.status-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.action-group {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.telemetry-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 180px;
+}
+
+.telemetry-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent-green);
+}
+
+.telemetry-live-indicator.muted {
+  color: var(--text-dim);
+}
+
+.telemetry-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 10px rgba(41, 227, 138, 0.7);
+  animation: telemetryPulse 1.8s ease-in-out infinite;
+}
+
+.telemetry-values {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.telemetry-value {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.telemetry-meta {
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+
+.telemetry-waiting .telemetry-meta {
+  max-width: 180px;
+}
+
+@keyframes telemetryPulse {
+
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-dim);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
